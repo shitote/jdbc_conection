@@ -1,12 +1,14 @@
-DROP TABLE IF EXISTS "books"
-DROP TABLE IF EXISTS "auhors"
+DROP TABLE IF EXISTS "books";
+DROP TABLE IF EXISTS "auhors";
+
+CREATE SEQUENCE IF NOT EXISTS author_id_seq;
 
 CREATE TABLE "authors" (
     "id" bigint DEFAULT nextval('author_id_seq') NOT NULL,
     "name" text,
     "age" integer,
     CONSTRAINT "author_pkey" PRIMARY KEY ("id")
-)
+);
 
 CREATE TABLE "books" (
     "isbn" text NOT NULL,
@@ -15,4 +17,4 @@ CREATE TABLE "books" (
     CONSTRAINT "book_pkey" PRIMARY KEY ("isbn"),
     CONSTRAINT "fk_author" FOREIGN KEY (author_id)
     REFERENCES authors(id)
-)
+);
